@@ -1,74 +1,87 @@
-# Publish a fresh repository with GitHub Desktop
+# CrustGP website publishing and maintenance
 
-Suggested repository name: `crustacean-genome-project`.
+## Official infrastructure
 
-This uses the singular name and a different address from the archived
-`crustacean-genomes-project` repository. Archiving does not free the old
-repository name. These instructions create a new repository rather than
-modifying the archive.
+- Project: Crustacean Genome Project (CrustGP)
+- GitHub organization: https://github.com/CrustGP
+- Website repository: https://github.com/CrustGP/crustgp.github.io
+- Official domain: https://crustgp.org
+- Domain registrar and DNS provider: Cloudflare
+- Website hosting: GitHub Pages
+- Deployment method: GitHub Actions
 
-## Create the repository
+## Local development
 
-1. Unzip the release package and keep the extracted folder available.
-2. In GitHub Desktop, select **File → New Repository**.
-3. Enter `crustacean-genome-project` as the name.
-4. Use this description if helpful: `The Crustacean Genome Project website and interactive explorer of crustacean genome resources.`
-5. Choose a local parent folder, such as `Documents/GitHub`.
-6. Leave **Initialize this repository with a README** unchecked. Leave the
-   Git ignore and license choices at **None**, since the package already
-   supplies the ignore rules and README.
-7. Select **Create Repository**, then **Repository → Show in Finder**.
-8. Copy the **contents** of the extracted `crustacean-genome-project` folder
-   into this new repository folder. Do not copy the enclosing folder itself.
-9. Press **Command + Shift + .** in Finder to show hidden files. Include
-   `.github` and `.gitignore`. Keep the new repository's `.git` folder.
-10. Confirm that `src`, `data`, `scripts`, `tests`, `docs`, `README.md`,
-    `package.json`, and `.github` are directly inside the repository folder.
+Clone the official repository:
 
-The `dist` folder can be copied for preview but is ignored by Git. The build
-workflow recreates it during publication.
+    git clone https://github.com/CrustGP/crustgp.github.io.git
+    cd crustgp.github.io
 
-## Commit and publish
+## Build and validate
 
-1. Return to GitHub Desktop and review **Changes**. The preview folder should
-   not appear among tracked changes because it is ignored.
-2. Make sure the current branch is named `main`. If it has a different name,
-   rename the branch to `main` using the Branch menu before publishing.
-3. Enter `Add CrustGP website and Genome Explorer` as the commit summary.
-4. Select **Commit to main**.
-5. Select **Publish repository**. Confirm the repository name and your account.
-6. For a public repository, uncheck **Keep this code private**, then select
-   **Publish Repository**.
+The deployment environment uses Python 3.12 and Node.js 22.
 
-## Enable the website
+    python3 scripts/build.py
+    python3 scripts/check_site.py
+    node --test tests/*.test.js
 
-1. Open the new repository on GitHub.
-2. Select **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Open **Actions**, select **Build and deploy GitHub Pages**, and choose
-   **Run workflow → main → Run workflow**. This also retries publication if
-   the initial push happened before Pages was enabled.
-5. Wait for the build and deploy jobs to succeed. Follow the published URL
-   shown by the deployment.
+The generated website is located in dist/.
 
-For the suggested name under `natalie-wa`, the expected address is:
+Edit source files under src/ rather than generated files in dist/.
 
-`https://natalie-wa.github.io/crustacean-genome-project/`
+## Publishing updates
 
-If you choose a different repository name, update the GitHub link in
-`src/components/footer.html`. The website uses relative paths, so it does
-not require a repository-specific base path for its pages or data.
+1. Create a development branch.
+2. Make and document the required changes.
+3. Build the website and run all automated tests.
+4. Review changes in a local browser.
+5. Submit a pull request to main.
+6. Obtain maintainer approval.
+7. Merge the approved changes.
 
-Before sharing, check the homepage, mobile menu, explorer tabs, chart
-navigation, a record link, comparison, and CSV download in your browser.
+GitHub Actions builds, validates, and deploys the website.
 
-## Future changes
+## Recovery and portability
 
-Edit source files, commit, and push to `main`. The workflow checks the project,
-builds the website, and deploys the update. The Actions tab shows any errors.
+The website is a static site and does not require a database.
+Its pages and data use relative paths.
 
-## GitHub documentation
+Preserve the complete Git history, source datasets, provenance
+metadata, build scripts, tests, and generated release artifacts.
 
-- [Create a repository with GitHub Desktop](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop)
-- [Publish a local repository](https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop)
-- [Configure GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+A Git bundle can be used to restore the repository independently
+of GitHub.
+
+## Security
+
+- Require two-factor authentication for organization members.
+- Restrict repository administration to authorized maintainers.
+- Protect the main branch against unauthorized changes.
+- Never commit credentials, access tokens, or recovery codes.
+- Maintain independent backups and documented recovery procedures.
+
+## Browser validation
+
+Before publishing a release, verify:
+
+- Homepage and navigation
+- Desktop and mobile layouts
+- Genome Explorer tabs
+- Taxonomic coverage figures
+- Chart navigation
+- Assembly record links
+- Genome comparisons
+- CSV downloads
+- External resource links
+
+## Scientific reproducibility
+
+Preserve versioned data snapshots and their provenance.
+Document changes to datasets and reconciliation methods.
+Archive official releases in an appropriate scientific repository.
+
+## Infrastructure status
+
+This document describes the intended official infrastructure.
+Deployment, branch protection, domain configuration, and
+scientific archiving must be verified before launch.
